@@ -116,5 +116,9 @@ maximum = int(abs(maximum // 1))
 
 randomOption = st.sidebar.toggle("Random Options") #NEW (03)
 
-aCount = st.sidebar.number_input("How many results do you want?",step=1,min_value=1,max_value=10000,value=10) #Avoid silently returning zero recipes
+aCount = st.sidebar.number_input(
+    "How many results do you want?",
+    step=1, min_value=1, max_value=100, value=10, #Avoid silently returning zero recipes
+    help="Edamam only returns one page of matching recipes (up to 100), so asking for more than that won't get you more results.",
+) #Capped to match what the API can actually return in a single page
 recipeInfo(time,health,minimum,maximum,aCount,randomOption)
