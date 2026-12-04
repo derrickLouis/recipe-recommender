@@ -19,7 +19,7 @@ except KeyError:
 def title(): #First page user sees
     st.header("Welcome to Food Recs!")
     st.subheader("Enter your desired info to the left and watch the magic unfold.")
-    st.image("Images/food.jpg", width = 200)
+    st.image("Images/food.jpg", width = 200, caption="A spread of healthy, colorful food")
     st.write("This app will take your desired filters and give you the ingredients needed to make a recommended dish.")
     st.write("The app uses Edamam's Recipe API to give you only the best recommendations!")
     st.subheader("Enjoy!")
@@ -84,13 +84,15 @@ def recipeInfo(time=None, health=None, minimum=None, maximum=None, aCount=10, ra
                     while randomNum in randoList:
                         randomNum = random.randint(0,len(data['hits']) - 1)
                     randoList += [randomNum]    
-                    st.subheader(f"{data['hits'][randomNum]['recipe']['label']}")
-                    st.image(data['hits'][randomNum]['recipe']['image'], width=100)
+                    label = data['hits'][randomNum]['recipe']['label']
+                    st.subheader(f"{label}")
+                    st.image(data['hits'][randomNum]['recipe']['image'], width=100, caption=label)
                     for place,ingredient in enumerate(data['hits'][randomNum]['recipe']['ingredientLines']):
                         st.write(f"{place + 1}. {ingredient}")   
                 else: #Doesn't make choices unique...May have duplicates or show same order of recipes
-                    st.subheader(f"{data['hits'][num]['recipe']['label']}")
-                    st.image(data['hits'][num]['recipe']['image'], width=100)
+                    label = data['hits'][num]['recipe']['label']
+                    st.subheader(f"{label}")
+                    st.image(data['hits'][num]['recipe']['image'], width=100, caption=label)
                     for place,ingredient in enumerate(data['hits'][num]['recipe']['ingredientLines']):
                         st.write(f"{place + 1}. {ingredient}")
                 st.write("---")
