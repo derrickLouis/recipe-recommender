@@ -76,25 +76,15 @@ def recipeInfo(time=None, health=None, minimum=None, maximum=None, aCount=10, ra
             st.write(f"This result page only includes {pageLimit} of the {recipeCount} matching recipes, so that's all we can show right now.")
             iterations = pageLimit
 
-        randoList = []
-        for num in range(iterations):
+        #Allows user to have completely unique responses; otherwise keeps the API's returned order
+        indices = random.sample(range(len(data['hits'])), iterations) if randomOption else range(iterations)
+        for num in indices:
             try: #Handles unexpected error
-                if randomOption: #Allows user to have completely unique responses
-                    randomNum = random.randint(0,len(data['hits']) - 1)
-                    while randomNum in randoList:
-                        randomNum = random.randint(0,len(data['hits']) - 1)
-                    randoList += [randomNum]    
-                    label = data['hits'][randomNum]['recipe']['label']
-                    st.subheader(f"{label}")
-                    st.image(data['hits'][randomNum]['recipe']['image'], width=100, caption=label)
-                    for place,ingredient in enumerate(data['hits'][randomNum]['recipe']['ingredientLines']):
-                        st.write(f"{place + 1}. {ingredient}")   
-                else: #Doesn't make choices unique...May have duplicates or show same order of recipes
-                    label = data['hits'][num]['recipe']['label']
-                    st.subheader(f"{label}")
-                    st.image(data['hits'][num]['recipe']['image'], width=100, caption=label)
-                    for place,ingredient in enumerate(data['hits'][num]['recipe']['ingredientLines']):
-                        st.write(f"{place + 1}. {ingredient}")
+                label = data['hits'][num]['recipe']['label']
+                st.subheader(f"{label}")
+                st.image(data['hits'][num]['recipe']['image'], width=100, caption=label)
+                for place,ingredient in enumerate(data['hits'][num]['recipe']['ingredientLines']):
+                    st.write(f"{place + 1}. {ingredient}")
                 st.write("---")
             except (KeyError, IndexError):
                 continue
