@@ -3,7 +3,7 @@ import streamlit as st
 import random
 import os
 
-st.set_page_config(#NEW (04)
+st.set_page_config(
     page_title="Food Recs App",
     page_icon="🧊",
     layout="wide",)
@@ -95,18 +95,18 @@ def recipeInfo(time=None, health=None, minimum=None, maximum=None, aCount=10, ra
 st.sidebar.title("Recipe Filters")
 
 time = st.sidebar.radio("Select a Time of Day", ['Breakfast','Dinner','Lunch','Snack'],index=None)
-health = st.sidebar.multiselect( #NEW (01)
+health = st.sidebar.multiselect(
     'Do you have any of these health concerns?',
     ['dairy-free', 'gluten-free', 'crustacean-free', 'kosher', 'peanut-free',
      'shellfish-free', 'tree-nut-free','vegan','vegetarian','low-sugar'])
 
-minimum = st.sidebar.number_input("Enter a minimum calorie count",step=1,min_value=0,max_value=10000) #NEW (02)
+minimum = st.sidebar.number_input("Enter a minimum calorie count",step=1,min_value=0,max_value=10000)
 maximum = st.sidebar.number_input("Enter a maximum calorie count",step=1,min_value=0,max_value=10000,value=2000) #Default to a usable range instead of 0, so the first search isn't calories=0-0
 
 minimum = int(abs(minimum // 1))
 maximum = int(abs(maximum // 1))
 
-randomOption = st.sidebar.toggle("Random Options") #NEW (03)
+randomOption = st.sidebar.toggle("Random Options")
 
 aCount = st.sidebar.number_input(
     "How many results do you want?",
