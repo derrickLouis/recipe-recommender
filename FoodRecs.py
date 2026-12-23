@@ -94,7 +94,7 @@ def recipeInfo(time=None, health=None, minimum=None, maximum=None, aCount=10, ra
 #SideBar - Allows user input
 st.sidebar.title("Recipe Filters")
 
-time = st.sidebar.radio("Select a Time of Day", ['Breakfast','Dinner','Lunch','Snack'],index=None)
+time = st.sidebar.radio("Select a Time of Day", ['Breakfast','Dinner','Lunch','Snack','Teatime'],index=None)
 health = st.sidebar.multiselect(
     'Do you have any of these health concerns?',
     ['dairy-free', 'gluten-free', 'crustacean-free', 'kosher', 'peanut-free',
