@@ -5,7 +5,8 @@ A [Streamlit](https://streamlit.io/) app that recommends recipes using the [Edam
 ## Features
 
 - Filter recipes by meal type (Breakfast, Lunch, Dinner, Snack, Teatime)
-- Filter by health/diet concerns (dairy-free, gluten-free, vegan, vegetarian, and more)
+- Filter by health concerns (dairy-free, gluten-free, vegan, vegetarian, and more)
+- Filter by dietary goals (balanced, high-protein, low-carb, and more)
 - Set a minimum and maximum calorie range
 - Choose how many results to show
 - Optionally randomize which results are shown

@@ -32,11 +32,13 @@ def fetchRecipes(url, params):
     r.raise_for_status()
     return r.json()
 
-def recipeInfo(time=None, health=None, minimum=None, maximum=None, aCount=10, randomOption=False):
+def recipeInfo(time=None, health=None, diet=None, minimum=None, maximum=None, aCount=10, randomOption=False):
     baseurl = "https://api.edamam.com/api/recipes/v2" #Api url
     params = {"type": "public", "app_id": app_id, "app_key": app_key}
     if health:
         params["health"] = health #Adds user chosen allergies to params; requests repeats the key per value
+    if diet:
+        params["diet"] = diet #Adds user chosen diet goals to params; requests repeats the key per value
     if time:
         params["mealType"] = time #Adds user chosen time of day
     if minimum <= maximum: #Ensures calorie choice is possible, adds calorie range to params
@@ -99,6 +101,9 @@ health = st.sidebar.multiselect(
     'Do you have any of these health concerns?',
     ['dairy-free', 'gluten-free', 'crustacean-free', 'kosher', 'peanut-free',
      'shellfish-free', 'tree-nut-free','vegan','vegetarian','low-sugar'])
+diet = st.sidebar.multiselect(
+    'Any dietary goals?',
+    ['balanced', 'high-fiber', 'high-protein', 'low-carb', 'low-fat', 'low-sodium'])
 
 minimum = st.sidebar.number_input("Enter a minimum calorie count",step=1,min_value=0,max_value=10000)
 maximum = st.sidebar.number_input("Enter a maximum calorie count",step=1,min_value=0,max_value=10000,value=2000) #Default to a usable range instead of 0, so the first search isn't calories=0-0
@@ -113,4 +118,4 @@ aCount = st.sidebar.number_input(
     step=1, min_value=1, max_value=100, value=10, #Avoid silently returning zero recipes
     help="Edamam only returns one page of matching recipes (up to 100), so asking for more than that won't get you more results.",
 ) #Capped to match what the API can actually return in a single page
-recipeInfo(time,health,minimum,maximum,aCount,randomOption)
+recipeInfo(time,health,diet,minimum,maximum,aCount,randomOption)
